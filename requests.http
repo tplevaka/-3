@@ -1,0 +1,66 @@
+### Get all announcements
+GET http://localhost:3000/announcements
+Accept: application/json
+
+### Get announcements with search
+GET http://localhost:3000/announcements?search=ноутбук
+Accept: application/json
+
+### Get announcements sorted and paginated
+GET http://localhost:3000/announcements?sort=oldest&page=2
+Accept: application/json
+
+### Get announcement by existing ID
+GET http://localhost:3000/announcements/1
+Accept: application/json
+
+### Get announcement by non-existing ID
+GET http://localhost:3000/announcements/9999
+Accept: application/json
+
+### Create announcement (valid)
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS",
+  "description": "Відмінний стан, 16GB RAM, SSD 512GB, батарея тримає добре.",
+  "price": 18000,
+  "category": "sale",
+  "contactInfo": "0991234567"
+}
+
+### Create announcement (invalid)
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "Кіт",
+  "description": "Коротко.",
+  "price": -100,
+  "category": "unknown",
+  "contactInfo": "123"
+}
+
+### Patch announcement partially
+PATCH http://localhost:3000/announcements/1
+Content-Type: application/json
+
+{
+  "price": 17500,
+  "contactInfo": "0507654321"
+}
+
+### Patch announcement non-existing ID
+PATCH http://localhost:3000/announcements/9999
+Content-Type: application/json
+
+{
+  "price": 12000
+}
+
+### Delete announcement by existing ID
+DELETE http://localhost:3000/announcements/1
+
+### Delete announcement by non-existing ID
+DELETE http://localhost:3000/announcements/9999
